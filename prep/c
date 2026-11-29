@@ -1,7 +1,0 @@
-export LFS=/mnt/lfs
-sudo mkdir -pv $LFS
-sudo mkdir -pv $LFS/boot
-sudo mkdir -pv $LFS/recovery
-sudo mount -v -t ext2 ${1}1 $LFS/boot
-sudo mount -v -t ext4 ${1}2 $LFS/recovery
-sudo mount -v -t ext4 ${1}3 $LFS

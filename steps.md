@@ -1,5 +1,9 @@
 The following are instructions for creating a live bootable volume
 
+
+# Preparing the host environment
+1. Run `version-check.sh`. This checks for tools required the compile the `c` packages
+
 # Formatting a volume
 The following reformats a volume
 1. `sudo wipefs -a /dev/<xxx> 2>/dev/null || true`
@@ -32,8 +36,6 @@ Just like to crate 3 `/boot`, `/recovery`, and `/` partition
 
 If you want a swap partition use 
 `mkswap /dev/sdXX` to format the partition accordingly
-
-# Preparing the host environment
 
 
 ## Setup Patition Structure
@@ -69,10 +71,24 @@ If you want a swap partition use
 1. Create distro directories with `sudo LFS=/mnt/lfs ./create_distro_filetree.sh`
 1. `<Ctrl> + D` to logout of the `root` user
 
-## Create a toolchain
+## Setup a new user for system updates
 1. `mkdir -pv $LFS/tools`
 1. `groupadd superuser`
 1. `useradd -s /bin/bash -g superuser -m -k /dev/null superuser`
 1. `passwd superuser`
-1. Change the distro filetree ownership with `sudo LFS=/mnt/lfs ./change_filetree_owner.sh superuser`
-1. Run `version-check.sh`.
+1. Change the distro filetree ownership with `sudo LFS=/mnt/lfs ./change_filetree_owner.sh superuser` (REMEMBER: `sudo` runs the command in a new environment)
+1. Run `./sync_binaries.sh`. This should copy the `/bin/bash` shell as well as any other binaries and shared libraries. If you want to copy the binaries manually you can use `ldd` and `which` to copy the specific dependencies for each binary
+1. Depending on which direcories you'd like to softlock end-user mutation you need to `su` between `root` and `superuser` when following the instructions/steps in the `/packages` directory
+
+## Prepare the Virtual Kernel Filesystem and `chroot` to test the Distribution
+1. Mount the Kernel Virtual Filesystem with `./create_kernel_vfs.sh`
+1. 
+1.
+
+1. Enter the distro with `./chroot.sh`. The bash shell should boot up and be interactive. From here you can test some commands to see if they work. 
+1. Run `ls` to check that the root directory has successfully been changed
+1. Check [Chapter 1](chapter1.md) for a description of the file tree
+
+## Making the Distro Bootable with GRUB
+
+## Creating a Recovery Mode

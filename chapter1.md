@@ -46,6 +46,8 @@ Xz-5.0.0
 ```
 ```
 ```
+
+
 ### Overview
 1. Chapters 1-4 we're building the root file-system on the host in `/mnt/lfs` as well as setting up permission structures and following POISX security paradigms by creating the `lsf` user
   - We'll need to set the `LFS` environment variable for the `root` user
